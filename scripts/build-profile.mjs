@@ -518,64 +518,84 @@ function atgArt(themeName, stageX, stageY, stageW, stageH) {
 function sdsArt(themeName, stageX, stageY, stageW, stageH) {
   const isDark = themeName === 'dark';
   const defs = [
-    `<linearGradient id="sds-bg" x1="0%" y1="0%" x2="100%" y2="88%">`,
-    `<stop offset="0%" stop-color="${isDark ? '#121d78' : '#182499'}" />`,
-    `<stop offset="32%" stop-color="${isDark ? '#4d389e' : '#6341a8'}" />`,
-    `<stop offset="68%" stop-color="${isDark ? '#98478a' : '#ba5997'}" />`,
-    `<stop offset="100%" stop-color="${isDark ? '#c97e88' : '#efc0b6'}" />`,
+    `<linearGradient id="sds-bg" x1="0%" y1="15%" x2="100%" y2="85%">`,
+    `<stop offset="0%" stop-color="${isDark ? '#132a8a' : '#1734a2'}" />`,
+    `<stop offset="22%" stop-color="${isDark ? '#201680' : '#251a94'}" />`,
+    `<stop offset="52%" stop-color="${isDark ? '#7d3e82' : '#8c488f'}" />`,
+    `<stop offset="80%" stop-color="${isDark ? '#b86783' : '#ce7993'}" />`,
+    `<stop offset="100%" stop-color="${isDark ? '#dfa59c' : '#f4c2b8'}" />`,
     `</linearGradient>`,
-    `<radialGradient id="sds-glow-peach" cx="84%" cy="76%" r="54%"><stop offset="0%" stop-color="#ffd5c7" stop-opacity="${isDark ? '0.32' : '0.48'}" /><stop offset="100%" stop-color="#ffd5c7" stop-opacity="0" /></radialGradient>`,
+    `<radialGradient id="sds-glow-peach" cx="88%" cy="84%" r="48%"><stop offset="0%" stop-color="#ffd4c4" stop-opacity="${isDark ? '0.34' : '0.52'}" /><stop offset="100%" stop-color="#ffd4c4" stop-opacity="0" /></radialGradient>`,
+    `<radialGradient id="sds-shade-blue" cx="6%" cy="20%" r="42%"><stop offset="0%" stop-color="#0e2b9e" stop-opacity="${isDark ? '0.48' : '0.42'}" /><stop offset="100%" stop-color="#0e2b9e" stop-opacity="0" /></radialGradient>`,
     `<radialGradient id="sds-node-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" /><stop offset="45%" stop-color="#ffffff" stop-opacity="0.24" /><stop offset="100%" stop-color="#ffffff" stop-opacity="0" /></radialGradient>`,
-    `<filter id="sds-soft-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" /></filter>`,
+    `<filter id="sds-soft-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" /></filter>`,
   ].join('');
 
-  // Wireframe diamond + top circle + horizontal branch matching sds.png
-  const cx = stageX + 340;
-  const cy = stageY + 136;
-  const circleX = cx;
-  const circleY = cy - 97;
-  const circleR = 16;
+  // Cropped Swayable "S" ribbon wireframe matching sds.png
+  const S = Math.SQRT1_2;
+  const cx = stageX + 388;
+  const cy = stageY + 38;
+  const r = 14.5;
+  const D = 71.5;
+  const crossX = cx;
+  const crossY = cy + 2 * D;
+  const t = 22;
 
-  // Map local rounded-square coordinates (-64..64, rx=22) through translate(cx,cy) rotate(45)
-  const onDiamond = (lx, ly) => [
-    snap(cx + (lx - ly) * Math.SQRT1_2),
-    snap(cy + (lx + ly) * Math.SQRT1_2),
-  ];
+  const pL0 = [cx - r * S, cy + r * S];
+  const pR0 = [cx + r * S, cy + r * S];
+  const bendP0 = [cx - D + t, cy + D - t];
+  const bendP1 = [cx - D, cy + D];
+  const bendP2 = [cx - D + t, cy + D + t];
 
-  // Diamond rotated 45 deg around (cx, cy) with corner rounding
-  const diamond = `<rect x="-64" y="-64" width="128" height="128" rx="22" transform="translate(${cx}, ${cy}) rotate(45)" fill="none" stroke="#ffffff" stroke-width="2.6" />`;
-  const circle = `<circle cx="${circleX}" cy="${circleY}" r="${circleR}" fill="none" stroke="#ffffff" stroke-width="2.6" />`;
-  const branch = `<line x1="${circleX + circleR}" y1="${circleY}" x2="${stageX + stageW + 6}" y2="${circleY}" stroke="#ffffff" stroke-width="2.6" />`;
+  const strokeAttrs = `fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;
+  const leftLobePath = `<path d="M ${snap(pL0[0])} ${snap(pL0[1])} L ${snap(bendP0[0])} ${snap(bendP0[1])} Q ${snap(bendP1[0])} ${snap(bendP1[1])} ${snap(bendP2[0])} ${snap(bendP2[1])} L ${snap(crossX + 44)} ${snap(crossY + 44)}" ${strokeAttrs} />`;
+  const rightEdgeX = stageX + stageW + 12;
+  const upperRightPath = `<path d="M ${snap(pR0[0])} ${snap(pR0[1])} L ${snap(rightEdgeX)} ${snap(cy + (rightEdgeX - cx))}" ${strokeAttrs} />`;
+  const lowerRightPath = `<path d="M ${snap(rightEdgeX)} ${snap(crossY - (rightEdgeX - crossX))} L ${snap(crossX - 44)} ${snap(crossY + 44)}" ${strokeAttrs} />`;
+  const branchPath = `<path d="M ${snap(cx + r)} ${snap(cy)} L ${snap(stageX + stageW + 6)} ${snap(cy)}" ${strokeAttrs} />`;
+  const ring = `<circle cx="${snap(cx)}" cy="${snap(cy)}" r="${r}" fill="none" stroke="#ffffff" stroke-width="2.4" />`;
+  const wireframe = `${leftLobePath}${upperRightPath}${lowerRightPath}${branchPath}${ring}`;
+
+  const ringPoint = (deg) => {
+    const rad = (deg * Math.PI) / 180;
+    return [snap(cx + r * Math.cos(rad)), snap(cy + r * Math.sin(rad))];
+  };
+  const quadPoint = (u) => {
+    const m = 1 - u;
+    return [
+      snap(m * m * bendP0[0] + 2 * m * u * bendP1[0] + u * u * bendP2[0]),
+      snap(m * m * bendP0[1] + 2 * m * u * bendP1[1] + u * u * bendP2[1]),
+    ];
+  };
 
   const nodes = [
-    [snap(cx - 81.4), cy],
-    onDiamond(-64, 16),
-    onDiamond(-64, -22),
-    [snap(circleX + circleR * Math.cos(-Math.PI * 0.72)), snap(circleY + circleR * Math.sin(-Math.PI * 0.72))],
-    onDiamond(-18, -64),
-    onDiamond(24, -64),
-    onDiamond(64, -18),
-    [circleX + circleR + 22, circleY],
-    [circleX + circleR + 46, circleY],
+    [...ringPoint(-108), 11],
+    [...ringPoint(-135), 11],
+    [snap(pL0[0]), snap(pL0[1]), 11],
+    [snap(pR0[0]), snap(pR0[1]), 11],
+    [snap(cx + r + 15), snap(cy), 11],
+    [snap(cx + r + 27), snap(cy), 11],
+    [...quadPoint(0.22), 11],
+    [snap(crossX + 26), snap(crossY - 26), 11],
+    [snap(crossX), snap(crossY), 15],
   ];
 
   const nodeMarkup = nodes
     .map(
-      ([nx, ny]) =>
-        `<circle cx="${nx}" cy="${ny}" r="11" fill="url(#sds-node-glow)" />` +
+      ([nx, ny, glowR]) =>
+        `<circle cx="${nx}" cy="${ny}" r="${glowR}" fill="url(#sds-node-glow)" />` +
         `<circle cx="${nx}" cy="${ny}" r="2.6" fill="#ffffff" />`,
     )
     .join('');
 
   const body = [
     `<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" fill="url(#sds-bg)" />`,
+    `<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" fill="url(#sds-shade-blue)" />`,
     `<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" fill="url(#sds-glow-peach)" />`,
-    `<g opacity="0.45" filter="url(#sds-soft-glow)">${diamond}${circle}${branch}</g>`,
-    diamond,
-    circle,
-    branch,
+    `<g opacity="0.48" filter="url(#sds-soft-glow)">${wireframe}</g>`,
+    wireframe,
     nodeMarkup,
-    `<text x="${stageX + 54}" y="${stageY + 123}" class="sans" font-size="48" font-weight="300" letter-spacing="-1.5" fill="#ffffff">SDS</text>`,
+    `<text x="${stageX + 68}" y="${stageY + 122}" class="sans" font-size="46" font-weight="300" letter-spacing="-1" fill="#ffffff">SDS</text>`,
   ].join('');
 
   return { defs, body };
