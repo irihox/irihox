@@ -1,0 +1,191 @@
+{
+  "layout": {
+    "width": 880
+  },
+  "themes": {
+    "light": {
+      "page": "#ffffff",
+      "panel": "#f7f7f9",
+      "well": "#f1f1f4",
+      "pillBg": "#f4f4f6",
+      "pillStroke": "#e4e4e7",
+      "text1": "#111113",
+      "text2": "#52525b",
+      "text3": "#71717a",
+      "line": "#e4e4e7",
+      "lineFaint": "#ededf0",
+      "accent": "#3b68f6",
+      "ctaBg": "#18181b",
+      "ctaText": "#ffffff"
+    },
+    "dark": {
+      "page": "#0d1117",
+      "panel": "#151b23",
+      "well": "#1b222c",
+      "pillBg": "#161b22",
+      "pillStroke": "#30363d",
+      "text1": "#f0f6fc",
+      "text2": "#9da7b3",
+      "text3": "#7d8590",
+      "line": "#2d333b",
+      "lineFaint": "#21262d",
+      "accent": "#6e9bff",
+      "ctaBg": "#f0f6fc",
+      "ctaText": "#0d1117"
+    }
+  },
+  "profile": {
+    "handle": "irihox",
+    "location": "NEW YORK, NY",
+    "siteLabel": "irihox.com",
+    "siteUrl": "https://irihox.com",
+    "name": "Iri Hoxha",
+    "headline1": "Senior Product Designer and Design Engineer.",
+    "headline2": "Founding designer at Swayable, previously VP of Design at HEVO.",
+    "meta": [
+      {
+        "label": "CURRENT",
+        "value": "Shaping the product and shipping code at Swayable"
+      },
+      {
+        "label": "FOCUS",
+        "value": "Product systems, data visualization, and AI workflows"
+      }
+    ],
+    "stats": [
+      {
+        "label": "EXPERIENCE",
+        "value": "10+ years",
+        "sub": "Zero to one startups"
+      },
+      {
+        "label": "CURRENTLY",
+        "value": "Swayable",
+        "sub": "Since 2019"
+      },
+      {
+        "label": "PREVIOUSLY",
+        "value": "HEVO",
+        "sub": "VP of Design"
+      },
+      {
+        "label": "SHIPPED",
+        "value": "3 patents",
+        "sub": "Hundreds of PRs"
+      }
+    ]
+  },
+  "work": [
+    {
+      "id": "work-01",
+      "index": "01",
+      "kind": "CASE STUDY",
+      "year": "2026",
+      "title": "Building Swayable’s Brand Tracker",
+      "description": "Replaced roughly thirty legacy charts with a plain-English configurator, pinned views, and production Vue 3 UI.",
+      "tags": "UX Architecture · Vue 3 · TypeScript",
+      "cta": "Case study ↗",
+      "url": "https://irihox.com/work/tracker-3/",
+      "art": "tracker"
+    },
+    {
+      "id": "work-02",
+      "index": "02",
+      "kind": "CASE STUDY",
+      "year": "2026",
+      "title": "Aggregated Treatment Groups",
+      "description": "Group-level comparison in Swayable’s results dashboard, marked with structure so heatmap colors stay clear.",
+      "tags": "Research · Prototype · UI Spec",
+      "cta": "Case study ↗",
+      "url": "https://irihox.com/work/aggregated-treatment-groups/",
+      "art": "atg"
+    },
+    {
+      "id": "work-03",
+      "index": "03",
+      "kind": "DESIGN SYSTEM",
+      "year": "2025",
+      "title": "Swayable Design System",
+      "description": "Design language, Figma component library, design tokens, and brand identity refresh for Swayable.",
+      "tags": "Design System · Tokens · Brand",
+      "cta": "Visit site ↗",
+      "url": "https://swayable.design",
+      "art": "sds"
+    },
+    {
+      "id": "work-04",
+      "index": "04",
+      "kind": "MOTION",
+      "year": "2024",
+      "title": "Marketing Animations for Swayable",
+      "description": "Vector motion pieces designed in Figma and exported to Lottie for Swayable’s marketing pages.",
+      "tags": "Figma · Lottie · Motion Design",
+      "cta": "View work ↗",
+      "url": "https://irihox.com/work/marketing-animations/",
+      "art": "motion"
+    }
+  ],
+  "stack": {
+    "title": "CAPABILITIES & STACK",
+    "ctaLabel": "Full resume ↗",
+    "ctaUrl": "https://irihox.com/resume/",
+    "columns": [
+      {
+        "label": "DESIGN",
+        "items": [
+          "Product Design",
+          "Design Systems",
+          "UX Architecture",
+          "Data Visualization",
+          "Motion",
+          "Figma",
+          "Framer",
+          "Rive"
+        ]
+      },
+      {
+        "label": "ENGINEERING",
+        "items": [
+          "TypeScript",
+          "Vue",
+          "Nuxt",
+          "React",
+          "Astro",
+          "Tailwind",
+          "HTML / CSS",
+          "Vitest",
+          "Cypress"
+        ]
+      },
+      {
+        "label": "AI & WORKFLOWS",
+        "items": [
+          "AI Prototyping",
+          "Agentic Workflows",
+          "Design Tokens",
+          "Claude",
+          "Cursor",
+          "Codex"
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "PORTFOLIO",
+      "url": "https://irihox.com"
+    },
+    {
+      "label": "RESUME",
+      "url": "https://irihox.com/resume/"
+    },
+    {
+      "label": "LINKEDIN",
+      "url": "https://www.linkedin.com/in/irihoxha"
+    },
+    {
+      "label": "EMAIL",
+      "url": "mailto:contact@irihox.com"
+    }
+  ]
+}
