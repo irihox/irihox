@@ -580,13 +580,105 @@ function sdsArt(themeName, stageX, stageY, stageW, stageH) {
     [snap(crossX), snap(crossY), 15],
   ];
 
-  const nodeMarkup = nodes
+  const staticNodeMarkup =
+    `<g class="reduced" style="display:none">` +
+    nodes
+      .map(
+        ([nx, ny, glowR]) =>
+          `<circle cx="${nx}" cy="${ny}" r="${glowR}" fill="url(#sds-node-glow)" />` +
+          `<circle cx="${nx}" cy="${ny}" r="2.6" fill="#ffffff" />`,
+      )
+      .join('') +
+    `</g>`;
+
+  const pulseDot = (glowR, coreR, pulseDur, pulseBegin) =>
+    `<circle cx="0" cy="0" r="${glowR}" fill="url(#sds-node-glow)">` +
+    `<animateTransform attributeName="transform" type="scale" values="0.86; 1.16; 0.86" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" dur="${pulseDur}s" begin="${pulseBegin}s" repeatCount="indefinite" />` +
+    `<animate attributeName="opacity" values="0.72; 1; 0.72" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" dur="${pulseDur}s" begin="${pulseBegin}s" repeatCount="indefinite" />` +
+    `</circle>` +
+    `<circle cx="0" cy="0" r="${coreR}" fill="#ffffff">` +
+    `<animateTransform attributeName="transform" type="scale" values="0.92; 1.08; 0.92" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" dur="${pulseDur}s" begin="${pulseBegin}s" repeatCount="indefinite" />` +
+    `</circle>`;
+
+  const r1 = ringPoint(-108);
+  const r2 = ringPoint(-135);
+  const ringNodes =
+    `<g>` +
+    `<animateTransform attributeName="transform" type="rotate" values="0 ${snap(cx)} ${snap(cy)}; 360 ${snap(cx)} ${snap(cy)}" dur="16s" repeatCount="indefinite" />` +
+    `<g transform="translate(${r1[0]}, ${r1[1]})">${pulseDot(11, 2.6, 3.8, -0.4)}</g>` +
+    `<g transform="translate(${r2[0]}, ${r2[1]})">${pulseDot(11, 2.6, 4.4, -2.1)}</g>` +
+    `</g>`;
+
+  const cycleDur = 12;
+  const leftEnd = [crossX + 48, crossY + 48];
+  const leftLobeMotionD = `M ${snap(pL0[0])} ${snap(pL0[1])} L ${snap(bendP0[0])} ${snap(bendP0[1])} Q ${snap(bendP1[0])} ${snap(bendP1[1])} ${snap(bendP2[0])} ${snap(bendP2[1])} L ${snap(leftEnd[0])} ${snap(leftEnd[1])}`;
+  const lenSeg1 = Math.hypot(bendP0[0] - pL0[0], bendP0[1] - pL0[1]);
+  const lenQuad = t * (Math.SQRT2 + Math.asinh(1));
+  const lenToCross = lenSeg1 + lenQuad + Math.hypot(crossX - bendP2[0], crossY - bendP2[1]);
+  const lenTotalLeft = lenToCross + Math.hypot(48, 48);
+  const leftCrossFrac = lenToCross / lenTotalLeft;
+  const leftCrossPhase = 0.45;
+  const leftBegin = -(((leftCrossFrac - leftCrossPhase + 1) % 1) * cycleDur);
+  const leftBeginStr = leftBegin.toFixed(2);
+  const leftLobeNode =
+    `<g>` +
+    `<animateMotion path="${leftLobeMotionD}" dur="${cycleDur}s" begin="${leftBeginStr}s" repeatCount="indefinite" />` +
+    `<animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.08; 0.98; 1" dur="${cycleDur}s" begin="${leftBeginStr}s" repeatCount="indefinite" />` +
+    pulseDot(11, 2.6, 3.6, -1.2) +
+    `</g>`;
+
+  const lowerSpanD = lenTotalLeft / Math.SQRT2;
+  const dStart = 108;
+  const dEnd = dStart - lowerSpanD;
+  const lowerRightMotionD = `M ${snap(crossX + dStart)} ${snap(crossY - dStart)} L ${snap(crossX + dEnd)} ${snap(crossY - dEnd)}`;
+  const lowerCrossFrac = dStart / lowerSpanD;
+  const lowerCrossPhase = 0.15;
+  const lowerBegin = -(((lowerCrossFrac - lowerCrossPhase + 1) % 1) * cycleDur);
+  const lowerBeginStr = lowerBegin.toFixed(2);
+  const lowerRightNode =
+    `<g>` +
+    `<animateMotion path="${lowerRightMotionD}" dur="${cycleDur}s" begin="${lowerBeginStr}s" repeatCount="indefinite" />` +
+    pulseDot(11, 2.6, 4.0, -0.7) +
+    `</g>`;
+
+  const upperRightMotionD = `M ${snap(pR0[0])} ${snap(pR0[1])} L ${snap(pR0[0] + 122)} ${snap(pR0[1] + 122)}`;
+  const upperRightNode =
+    `<g>` +
+    `<animateMotion path="${upperRightMotionD}" dur="9s" begin="-0.55s" repeatCount="indefinite" />` +
+    `<animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.08; 0.5; 1" dur="9s" begin="-0.55s" repeatCount="indefinite" />` +
+    pulseDot(11, 2.6, 3.4, -1.8) +
+    `</g>`;
+
+  const branchMotionD = `M ${snap(cx + r)} ${snap(cy)} L ${snap(cx + r + 144)} ${snap(cy)}`;
+  const branchNodes = [
+    ['-0.83', -0.3],
+    ['-1.50', -1.7],
+  ]
     .map(
-      ([nx, ny, glowR]) =>
-        `<circle cx="${nx}" cy="${ny}" r="${glowR}" fill="url(#sds-node-glow)" />` +
-        `<circle cx="${nx}" cy="${ny}" r="2.6" fill="#ffffff" />`,
+      ([b, pulseBegin]) =>
+        `<g>` +
+        `<animateMotion path="${branchMotionD}" dur="8s" begin="${b}s" repeatCount="indefinite" />` +
+        `<animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.06; 0.42; 1" dur="8s" begin="${b}s" repeatCount="indefinite" />` +
+        pulseDot(11, 2.6, 3.2, pulseBegin) +
+        `</g>`,
     )
     .join('');
+
+  const crossKeyTimes = '0; 0.07; 0.15; 0.25; 0.37; 0.45; 0.55; 0.78; 1';
+  const crossSplines =
+    '0 0 1 1; 0.42 0 0.2 1; 0.23 1 0.32 1; 0 0 1 1; 0.42 0 0.2 1; 0.23 1 0.32 1; 0.42 0 0.58 1; 0.42 0 0.58 1';
+  const crossAnchor =
+    `<g transform="translate(${snap(crossX)}, ${snap(crossY)})">` +
+    `<circle cx="0" cy="0" r="15" fill="url(#sds-node-glow)">` +
+    `<animateTransform attributeName="transform" type="scale" values="0.86; 0.86; 1.32; 0.86; 0.86; 1.32; 0.86; 0.94; 0.86" keyTimes="${crossKeyTimes}" calcMode="spline" keySplines="${crossSplines}" dur="${cycleDur}s" repeatCount="indefinite" />` +
+    `<animate attributeName="opacity" values="0.7; 0.7; 1; 0.7; 0.7; 1; 0.7; 0.82; 0.7" keyTimes="${crossKeyTimes}" calcMode="spline" keySplines="${crossSplines}" dur="${cycleDur}s" repeatCount="indefinite" />` +
+    `</circle>` +
+    `<circle cx="0" cy="0" r="2.6" fill="#ffffff">` +
+    `<animateTransform attributeName="transform" type="scale" values="0.94; 0.94; 1.24; 0.94; 0.94; 1.24; 0.94; 1; 0.94" keyTimes="${crossKeyTimes}" calcMode="spline" keySplines="${crossSplines}" dur="${cycleDur}s" repeatCount="indefinite" />` +
+    `</circle>` +
+    `</g>`;
+
+  const motionNodeMarkup = `<g class="motion">${ringNodes}${leftLobeNode}${lowerRightNode}${upperRightNode}${branchNodes}${crossAnchor}</g>`;
 
   const body = [
     `<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" fill="url(#sds-bg)" />`,
@@ -594,7 +686,8 @@ function sdsArt(themeName, stageX, stageY, stageW, stageH) {
     `<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" fill="url(#sds-glow-peach)" />`,
     `<g opacity="0.48" filter="url(#sds-soft-glow)">${wireframe}</g>`,
     wireframe,
-    nodeMarkup,
+    motionNodeMarkup,
+    staticNodeMarkup,
     `<text x="${stageX + 68}" y="${stageY + 122}" class="sans" font-size="46" font-weight="300" letter-spacing="-1" fill="#ffffff">SDS</text>`,
   ].join('');
 
